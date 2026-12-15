@@ -19,17 +19,14 @@ echo "Installing package..."
 
 echo "Copying config..."
 cp viettel.config .config
-make defconfig
+make 
 
 echo "Downloading resources..."
-make download -j$(nproc) V=s
+make download -j$(nproc)
 
 echo "Building toolchains..."
-make tools/install -j$(nproc) V=s
-make toolchain/install -j$(nproc) V=s
-
-echo "Pre-compiling BL2 & BL31..."
-make package/boot/uboot-mediatek/compile -j$(nproc) V=s
+make tools/install -j$(nproc)
+make toolchain/install -j$(nproc)
 
 echo "Building firmware..."
-make -j$(nproc) V=s || make -j1 V=s
+make -j$(nproc)
