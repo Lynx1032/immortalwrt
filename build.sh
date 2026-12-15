@@ -19,7 +19,7 @@ echo "Installing package..."
 
 echo "Copying config..."
 cp viettel.config .config
-make 
+make defconfig
 
 echo "Downloading resources..."
 make download -j$(nproc)
